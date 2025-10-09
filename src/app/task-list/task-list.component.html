@@ -1,14 +1,26 @@
+<div class="container-fluid mb-3">
+  <div class="card p-3">
+    <h3 class="text-primary">To Do:</h3>
 
- <div class="col-md-6 mb-3">
-    <div class="card p-3">
-      <h3 class="text-primary">To Do:</h3>
-      <table class="table table-striped">
-        <tr *ngFor="let task of tasks">
-          <td>
-            <div class="d-flex justify-content-between align-items-center">
-              <h5 class="fw-normal" [class.completed]="task.completed">{{task.taskName}}</h5>
-              <input type="checkbox" [(ngModel)]="task.completed">
+    <div class="mt-2">
+      <p><strong>Completed Tasks:</strong> {{ getCompletedCount() }}</p>
+      <p><strong>Remaining Tasks:</strong> {{ getRemainingCount() }}</p>
+    </div>
+
+    <table class="table table-striped">
+      <tr *ngFor="let task of tasks">
+        <td>
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="fw-normal" [ngClass]="{'text-decoration-line-through': task.taskCompleted}">
+              {{task.taskName}}
+            </h5>
+            <div class="d-flex align-items-center">
+              <input type="checkbox" [(ngModel)]="task.taskCompleted">
+              <button class="btn btn-sm btn-danger ms-2" (click)="deleteTask(task.taskId)">Delete</button>
             </div>
-          </td>
-        </tr>
-      </table>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>

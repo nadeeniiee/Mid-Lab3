@@ -6,7 +6,7 @@ import { SummarySectionComponent } from './summary-section/summary-section.compo
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TaskFormComponent, TaskListComponent, SummarySectionComponent],
+  imports: [TaskFormComponent, TaskListComponent, SummarySectionComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

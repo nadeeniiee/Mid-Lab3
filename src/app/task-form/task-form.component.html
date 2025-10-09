@@ -1,16 +1,31 @@
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-12 mb-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h3 class="text-primary mb-4 text-center">Add New Task</h3>
 
-  <div class="container-fluid">
-    <div class="row justify-content-between">
-      <div class="col-md-5 mb-3">
-        <div class="card p-3">
-          <h3 class="text-primary">Add New Task:</h3>
-          <div class="d-flex align-items-center">
-            <div class="col-9">
-              <input class="form-control" type="text" name="taskName" id="taskName" [(ngModel)]="taskName" required>
+          <div class="d-flex flex-column align-items-center">
+            <div class="col-10 mb-3">
+              <input
+                class="form-control form-control-lg text-center"
+                type="text"
+                name="taskName"
+                id="taskName"
+                placeholder="Enter task name..."
+                [(ngModel)]="taskName"
+                required
+              >
             </div>
-            <div class="col-3">
-              <button class="btn btn-dark w-100" (click)="addTask()">Add Task</button>
+            <div class="col-6 text-center">
+              <button class="btn btn-primary w-100 fw-semibold" (click)="addTask()">
+                <i class="bi bi-plus-circle me-1"></i> Add Task
+              </button>
             </div>
           </div>
+
         </div>
       </div>
+    </div>
+  </div>
+</div>

@@ -22,4 +22,19 @@ export class TaskServiceService {
   getTasksTotal() {
     return this.tasksTotal   
   }
+
+
+  getCompletedTasksCount() {
+    return this.tasks.filter((t: any) => t.taskCompleted).length
+  }
+
+  getRemainingTasksCount() {
+    return this.tasks.filter((t: any) => !t.taskCompleted).length
+  }
+
+  deleteTask(taskId: number) {
+    this.tasks = this.tasks.filter((t: any) => t.taskId !== taskId)
+    this.tasksTotal = this.tasks.length
+  }
+
 }

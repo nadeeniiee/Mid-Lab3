@@ -22,4 +22,17 @@ export class TaskListComponent {
   checkIsTaskComplete() {
     console.log(this.isTaskComplete)
   }
+
+getCompletedCount() {
+  return this.functions.getCompletedTasksCount()
+}
+
+getRemainingCount() {
+  return this.functions.getRemainingTasksCount()
+}
+
+deleteTask(taskId: number) {
+  this.functions.deleteTask(taskId)
+  this.tasks = this.functions.getTasks()
+}
 }
